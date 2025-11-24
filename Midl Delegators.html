@@ -1,0 +1,303 @@
+import React, { useState, useEffect } from 'react';
+import { ArrowRight, Bitcoin, Coins, Users, Vote, ShieldCheck, Zap, Layers, TrendingUp, ChevronDown } from 'lucide-react';
+
+const MidlInfographic = () => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
+
+  const FadeIn = ({ children, delay = 0 }) => (
+    <div 
+      className={`transition-all duration-1000 ease-out transform ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+      style={{ transitionDelay: `${delay}ms` }}
+    >
+      {children}
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-[#F2F2EC] text-[#1a1a1a] font-sans selection:bg-[#FFD8B3] selection:text-black overflow-hidden relative">
+      
+      {/* Background Gradients (Visual Identity) */}
+      <div className="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+        <div className="absolute top-[-20%] left-[20%] w-[60vw] h-[60vw] bg-[#FFD8B3] rounded-full blur-[120px] opacity-60 animate-pulse-slow" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-[#FFB380] rounded-full blur-[100px] opacity-40" />
+      </div>
+
+      <div className="relative z-10 max-w-6xl mx-auto px-6 py-12 md:py-20">
+        
+        {/* Header Section */}
+        <header className="mb-24 text-center">
+          <FadeIn delay={300}>
+            <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-8 leading-[1.1]">
+              Midl <span className="font-serif italic font-normal text-[#D97706]">Network</span><br />
+              Delegator Program
+            </h1>
+          </FadeIn>
+          <FadeIn delay={500}>
+            <p className="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              Delegators are the social trust layer of Midl: the people who shape governance, attract communities, and influence validator power without running nodes.
+            </p>
+          </FadeIn>
+          
+          <FadeIn delay={700}>
+            <div className="mt-12 flex justify-center">
+               <ChevronDown className="animate-bounce text-gray-400" size={32} />
+            </div>
+          </FadeIn>
+        </header>
+
+        {/* Value Prop Section */}
+        <section className="mb-32">
+          <FadeIn delay={200}>
+            <div className="grid md:grid-cols-2 gap-12 items-start">
+              <div className="sticky top-10">
+                <h2 className="text-3xl md:text-4xl font-bold mb-6">
+                  Why Become a <br/>
+                  <span className="font-serif italic text-[#D97706]">Delegator?</span>
+                </h2>
+                <p className="text-lg text-gray-700 leading-relaxed mb-8">
+                  By becoming a delegator, you gain immediate influence over one of Bitcoin’s fastest-growing ecosystems while earning dual rewards.
+                </p>
+                <div className="flex flex-col gap-6">
+                  {[
+                    "Earn BTC + Midl Rewards",
+                    "Direct Governance Power in a top protocol",
+                    "Early-mover Advantage in emerging economy"
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-center gap-4">
+                      <div className="w-8 h-8 rounded-full bg-[#FFD8B3] flex items-center justify-center shrink-0">
+                        <ArrowRight size={16} className="text-[#92400e]" />
+                      </div>
+                      <span className="font-medium text-lg">{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              
+              <div className="relative">
+                <div className="absolute inset-0 bg-gradient-to-tr from-[#FFD8B3] to-white/50 blur-2xl opacity-50 -z-10" />
+                <div className="bg-white/40 backdrop-blur-md border border-white/60 rounded-3xl p-8 shadow-xl">
+                  <div className="space-y-6">
+                    {/* Revenue Stream 1 */}
+                    <div className="flex items-start gap-4 p-5 bg-white/60 rounded-xl border border-white/50">
+                      <div className="p-3 bg-orange-100 text-orange-600 rounded-lg shrink-0">
+                        <Bitcoin size={24} />
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-lg mb-2">BTC Transaction Fees</h3>
+                        <p className="text-sm text-gray-600 leading-relaxed">
+                          A small fee (~$1) is charged on each Bitcoin transaction executed through Midl Network. Fees are distributed to Stakers, Delegators, Validators, and the Midl Foundation.
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Revenue Stream 2 */}
+                    <div className="flex items-start gap-4 p-5 bg-white/60 rounded-xl border border-white/50">
+                      <div className="p-3 bg-purple-100 text-purple-600 rounded-lg shrink-0">
+                        <Coins size={24} />
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-lg mb-2">Midl Token Rewards</h3>
+                        <p className="text-sm text-gray-600 leading-relaxed">
+                          5% of total supply allocated to stakers, delegates, and validators. Delegators can set their own commission rate (1–5% recommended) with no foundation cut.
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Revenue Stream 3 */}
+                     <div className="flex items-start gap-4 p-5 bg-gradient-to-r from-orange-50 to-orange-100/50 rounded-xl border border-orange-200">
+                      <div className="p-3 bg-orange-500 text-white rounded-lg shadow-lg shadow-orange-500/30 shrink-0">
+                        <Zap size={24} />
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-lg text-orange-900 mb-2">Exclusive Launch Bonus</h3>
+                        <p className="text-sm text-orange-800 font-medium leading-relaxed">
+                          In the first month post-mainnet, delegates receive an additional 0.1% of total supply shared only by delegates.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </FadeIn>
+        </section>
+
+        {/* Role & Responsibility */}
+        <section className="mb-32">
+          <div className="text-center mb-16 max-w-3xl mx-auto">
+            <h2 className="text-3xl md:text-5xl font-bold mb-6">Your Role as a <span className="font-serif italic text-gray-500">Delegate</span></h2>
+            <p className="text-xl text-gray-600 leading-relaxed">
+              Delegators serve as reputation hubs, connecting user stake to validators and participating in governance to maintain ecosystem trust.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                icon: <Layers size={32} />,
+                title: "Aggregate Stake",
+                desc: "Aggregate and route community stake to trustworthy validators to secure the network."
+              },
+              {
+                icon: <Vote size={32} />,
+                title: "DAO Governance",
+                desc: "Represent stakers in critical DAO votes to maintain ecosystem trust and direction."
+              },
+              {
+                icon: <Users size={32} />,
+                title: "Grow Communities",
+                desc: "Build and foster communities around Bitcoin-native applications."
+              }
+            ].map((card, idx) => (
+              <div key={idx} className="bg-white/30 backdrop-blur-sm border border-gray-200/60 p-8 rounded-2xl hover:bg-white/50 transition-colors duration-300">
+                <div className="mb-6 text-gray-800">{card.icon}</div>
+                <h3 className="text-xl font-bold mb-3">{card.title}</h3>
+                <p className="text-gray-600 leading-relaxed">{card.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Why Midl Bento Grid */}
+        <section className="mb-32">
+          <div className="mb-12">
+            <h2 className="text-4xl font-bold mb-2">Why Midl?</h2>
+            <p className="text-xl font-serif italic text-gray-500">Where Bitcoin comes alive.</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-4 grid-rows-auto md:grid-rows-2 gap-4 h-auto">
+            {/* Large Card */}
+            <div className="md:col-span-2 md:row-span-2 bg-[#1a1a1a] text-[#F2F2EC] p-8 rounded-3xl flex flex-col justify-between relative overflow-hidden group min-h-[400px]">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-orange-500 rounded-full blur-[80px] opacity-20 group-hover:opacity-30 transition-opacity" />
+              <div>
+                <h3 className="text-2xl font-bold mb-4">Bitcoin Execution Environment</h3>
+                <p className="text-gray-300 mb-6 leading-relaxed">
+                  Midl is Bitcoin’s execution environment, bringing native dApps, smart contracts, interoperability, and tokens directly to Bitcoin, without bridges or wrapped assets.
+                </p>
+                <p className="text-gray-400 mb-6 leading-relaxed text-sm border-l-2 border-orange-500/50 pl-4">
+                  It enables an EVM-like UX inside Bitcoin wallets and transforms Bitcoin from a passive asset into a full utility and application layer.
+                </p>
+              </div>
+              <div className="mt-4">
+                 <div className="text-4xl font-bold mb-2 text-white">$2.4M</div>
+                 <div className="text-gray-400 text-sm">Pre-seed investment from Tim Draper & Draper Associates</div>
+              </div>
+            </div>
+
+            {/* Stat Card 1 */}
+            <div className="md:col-span-1 bg-white/40 border border-gray-200 p-6 rounded-3xl flex flex-col justify-center min-h-[180px]">
+              <div className="text-4xl font-bold text-gray-900 mb-2">2 sec</div>
+              <div className="text-sm text-gray-600 font-medium uppercase tracking-wider">TSS Key Gen</div>
+              <p className="text-xs text-gray-500 mt-2">100 Validators (Vs Thorchain: 1 hour)</p>
+            </div>
+
+            {/* Stat Card 2 */}
+            <div className="md:col-span-1 bg-gradient-to-br from-orange-100 to-white border border-orange-100 p-6 rounded-3xl flex flex-col justify-center min-h-[180px]">
+              <div className="text-4xl font-bold text-orange-600 mb-2">40k+</div>
+              <div className="text-sm text-gray-600 font-medium uppercase tracking-wider">Daily Active Users</div>
+              <p className="text-xs text-gray-500 mt-2">On Bitcoin Testnet</p>
+            </div>
+
+            {/* Wide Card Bottom */}
+            <div className="md:col-span-2 bg-white/40 border border-gray-200 p-6 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-4">
+               <div>
+                  <h3 className="font-bold text-xl mb-2">Fastest-Growing Ecosystem</h3>
+                  <ul className="text-gray-600 text-sm space-y-1">
+                    <li>• Instant execution of Bitcoin transactions</li>
+                    <li>• 22+ teams building, several live</li>
+                    <li>• $200M+ in demand & LP commitments</li>
+                  </ul>
+               </div>
+               <TrendingUp className="text-gray-300 shrink-0" size={48} />
+            </div>
+          </div>
+        </section>
+
+        {/* How It Works Flow */}
+        <section className="bg-[#EBEBE5] rounded-[3rem] p-8 md:p-16 relative overflow-hidden">
+           {/* Decorative blurred circle */}
+           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-white rounded-full blur-[100px] opacity-40 pointer-events-none" />
+           
+           <div className="relative z-10">
+            <h2 className="text-3xl font-bold text-center mb-12">How the System Works</h2>
+            
+            <div className="flex flex-col md:flex-row items-center justify-between gap-6 max-w-5xl mx-auto mb-12">
+              
+              <StepCard 
+                icon={<Users className="text-gray-600" />} 
+                label="Users" 
+                sub="Stake Assets" 
+              />
+              
+              <Arrow />
+
+              <StepCard 
+                icon={<ShieldCheck className="text-orange-600" />} 
+                label="Delegate" 
+                sub="Allocates Stake" 
+                highlight
+              />
+
+              <Arrow />
+
+              <StepCard 
+                icon={<Layers className="text-gray-600" />} 
+                label="Validator" 
+                sub="Consensus & Blocks" 
+              />
+
+              <Arrow />
+
+              <StepCard 
+                icon={<Bitcoin className="text-gray-600" />} 
+                label="Rewards" 
+                sub="Return to Staker" 
+              />
+
+            </div>
+
+            <div className="max-w-3xl mx-auto text-center space-y-4">
+              <p className="text-gray-600 text-lg leading-relaxed">
+                Midl features its own DPoS consensus mechanism secured by Midl tokens and BTC, where both assets contribute to staking power based on their USD value.
+              </p>
+              <p className="text-gray-500 text-sm leading-relaxed">
+                It relies on a set of independent validators that jointly control the TSS, process transactions, produce blocks, and participate in consensus, forming the technical foundation of the system.
+              </p>
+            </div>
+           </div>
+        </section>
+
+        {/* Footer (No Button) */}
+        <footer className="mt-24 text-center pb-12">
+           <div className="inline-block p-4 rounded-full bg-orange-100/50 mb-6">
+              <Bitcoin className="text-orange-600 w-8 h-8" />
+           </div>
+           <h2 className="text-4xl md:text-6xl font-bold mb-6">Ready to shape <br/><span className="font-serif italic text-orange-500/80">Bitcoin's Future?</span></h2>
+           <p className="mt-8 text-gray-500 text-sm tracking-wide uppercase">© 2024 Midl Network. All rights reserved.</p>
+        </footer>
+
+      </div>
+    </div>
+  );
+};
+
+// Sub-components for cleaner code
+const StepCard = ({ icon, label, sub, highlight = false }) => (
+  <div className={`flex flex-col items-center justify-center w-40 h-40 rounded-2xl border ${highlight ? 'bg-white border-orange-200 shadow-xl shadow-orange-100 scale-110' : 'bg-white/50 border-white/50'} backdrop-blur-sm transition-all text-center p-4 z-10`}>
+    <div className="mb-3">{icon}</div>
+    <div className={`font-bold text-lg ${highlight ? 'text-orange-900' : 'text-gray-800'}`}>{label}</div>
+    <div className="text-xs text-gray-500 mt-1">{sub}</div>
+  </div>
+);
+
+const Arrow = () => (
+  <div className="text-gray-300 md:rotate-0 rotate-90">
+    <ArrowRight size={24} />
+  </div>
+);
+
+export default MidlInfographic;
